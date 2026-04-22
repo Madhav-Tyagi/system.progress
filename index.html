@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM.PROGRESS</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="index.css">
+
+</head>
+<body>
+    <div class="bg-layer bg-base"></div>
+    <div class="bg-layer bg-grid"></div>
+    <div class="bg-layer bg-fog"></div>
+    <div class="bg-layer bg-scanlines"></div>
+    <div class="bg-layer bg-glitch"></div>
+    <div class="bg-layer bg-lightning"></div>
+    <div class="screen-warp" id="screenWarp"></div>
+
+    <div class="particles" id="particles"></div>
+
+    <div class="corner-decor top-left"></div>
+    <div class="corner-decor top-right"></div>
+    <div class="corner-decor bottom-left"></div>
+    <div class="corner-decor bottom-right"></div>
+
+    <div class="container">
+        <div class="hero-section">
+            <div class="hero-glow"></div>
+            <h1 class="title">SYSTEM.PROGRESS</h1>
+            <p class="subtitle">INITIALIZE FOCUS PROTOCOL</p>
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-value">247</span>
+                    <span class="stat-label">SESSIONS</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">89%</span>
+                    <span class="stat-label">ACCURACY</span>
+                </div>
+                <div class="stat-divider"></div>
+                <div class="stat-item">
+                    <span class="stat-value">∞</span>
+                    <span class="stat-label">POTENTIAL</span>
+                </div>
+            </div>
+            <button class="enter-btn" id="enterBtn">
+                <span class="btn-text">ENTER SYSTEM</span>
+                <span class="btn-glitch"></span>
+            </button>
+        </div>
+    </div>
+
+    <div class="status-bar">
+        <div class="system-status stable" id="systemStatus">
+            <div class="status-indicator"></div>
+            <span id="statusText">STABLE</span>
+        </div>
+        <div class="status-item">
+            <span class="header-time" id="currentTime">--:--:--</span>
+        </div>
+    </div>
+
+    <nav class="quick-nav">
+        <a href="dashboard.html" class="nav-link">DASHBOARD</a>
+        <a href="analytics.html" class="nav-link">ANALYTICS</a>
+        <a href="patterns.html" class="nav-link">PATTERNS</a>
+        <a href="settings.html" class="nav-link">SETTINGS</a>
+        <a href="#" class="nav-link" onclick="clearStorage(); return false;" style="color: var(--neon-red);">CLEAR DATA</a>
+    </nav>
+
+    <div class="boot-overlay" id="bootOverlay">
+        <div class="boot-terminal" id="bootTerminal">
+            <div class="boot-line" data-text="> Booting SYSTEM.PROGRESS..."></div>
+            <div class="boot-line" data-text="> Linking neural focus modules..."></div>
+            <div class="boot-line" data-text="> Stabilizing cognition..."></div>
+            <div class="boot-line warning" data-text="> WARNING: Productivity levels unstable..."></div>
+            <div class="boot-line" data-text="> Entering interface..."></div>
+            <span class="boot-cursor"></span>
+        </div>
+    </div>
+
+    <script src="index.js"></script>
+</body>
+</html>

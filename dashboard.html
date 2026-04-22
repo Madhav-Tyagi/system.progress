@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM.PROGRESS // Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-layer bg-base"></div>
+    <div class="bg-layer bg-grid"></div>
+    <div class="bg-layer bg-fog"></div>
+    <div class="bg-layer bg-scanlines"></div>
+    <div class="glitch-overlay" id="glitchOverlay"></div>
+    <div class="level-up-overlay" id="levelUpOverlay">
+        <div class="level-up-text" id="levelUpText">LEVEL UP!</div>
+    </div>
+    <div class="reactor-failure-overlay" id="reactorFailure">
+        <div class="failure-text">
+            REACTOR FAILURE DETECTED
+            <span class="failure-sub">Focus session terminated prematurely</span>
+        </div>
+    </div>
+    <div class="reactor-success-overlay" id="reactorSuccess">
+        <div class="success-text">REACTOR CORE STABILIZED</div>
+    </div>
+
+    <!-- Sidebar -->
+    <nav class="sidebar">
+        <div class="logo" onclick="window.location.href='index.html'">SYSTEM.PROGRESS</div>
+        
+        <div class="nav-section">MAIN</div>
+        <div class="nav-item active" onclick="window.location.href='dashboard.html'">DASHBOARD</div>
+        <div class="nav-item" onclick="window.location.href='focus.html'">FOCUS SESSION</div>
+        
+        <div class="nav-section">ANALYSIS</div>
+        <div class="nav-item" onclick="window.location.href='analytics.html'">STATISTICS</div>
+        <div class="nav-item" onclick="window.location.href='patterns.html'">PATTERNS</div>
+        
+        <div class="nav-section">SYSTEM</div>
+        <div class="nav-item" onclick="window.location.href='settings.html'">SETTINGS</div>
+        <div class="nav-item" onclick="clearStorage()" style="color: var(--neon-red);">CLEAR DATA</div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main">
+        <header class="header">
+            <h1 class="header-title">// DASHBOARD</h1>
+            <div style="display: flex; align-items: center; gap: 25px;">
+                <div class="system-status stable" id="systemStatus">
+                    <div class="status-indicator"></div>
+                    <span id="statusText">STABLE</span>
+                </div>
+                <div class="header-time" id="currentTime">--:--:--</div>
+            </div>
+        </header>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-column">
+                <div class="card flex-grow">
+                    <div class="card-title">ACTIVE MISSIONS</div>
+                    <ul class="task-list" id="taskList" style="overflow-y: auto; flex: 1;">
+                        <li class="task-item empty-state" style="justify-content: center; color: rgba(255,255,255,0.3); font-size: 0.7rem; border: none;">
+                            No active missions. Add a task to begin.
+                        </li>
+                    </ul>
+                    <div class="add-task-form" style="display: flex; gap: 10px; margin-top: 15px; padding-top: 15px; border-top: 1px solid rgba(0,240,255,0.1);">
+                        <input type="text" id="taskInput" placeholder="Enter mission..." style="flex:1; background:transparent; border:1px solid rgba(0,240,255,0.3); color:#fff; padding:8px 12px; font-family:'Share Tech Mono',monospace; font-size:0.75rem; outline:none;">
+                        <select id="taskPriority" style="background:transparent; border:1px solid rgba(0,240,255,0.3); color:var(--neon-blue); padding:8px; font-family:'Share Tech Mono',monospace; font-size:0.65rem;">
+                            <option value="low">LOW</option>
+                            <option value="medium" selected>MED</option>
+                            <option value="high">HIGH</option>
+                        </select>
+                        <button id="addTaskBtn" style="background:transparent; border:1px solid var(--neon-blue); color:var(--neon-blue); padding:8px 15px; cursor:pointer; font-family:'Orbitron',sans-serif; font-size:0.65rem; letter-spacing:0.1em;">+</button>
+                    </div>
+                </div>
+                
+                <div class="card">
+                    <div class="card-title">SYSTEM LOG</div>
+                    <div class="system-log" style="max-height: 150px;">
+                        <div class="log-entry">
+                            <span class="log-time">14:32:01</span>
+                            <span class="log-message">Neural link established</span>
+                        </div>
+                        <div class="log-entry">
+                            <span class="log-time">14:32:05</span>
+                            <span class="log-message">Focus modules initialized</span>
+                        </div>
+                        <div class="log-entry warning">
+                            <span class="log-time">14:41:18</span>
+                            <span class="log-message">Attention drift warning</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CENTER COLUMN: Reactor -->
+            <div class="dashboard-column center">
+                <div class="card reactor-card" style="padding: 30px;">
+                    <div class="card-title" style="text-align: center;">REACTOR CORE</div>
+                    <div class="reactor-container">
+                        <svg class="reactor-ring" viewBox="0 0 200 200">
+                            <circle class="reactor-bg" cx="100" cy="100" r="85" />
+                            <circle class="reactor-progress" cx="100" cy="100" r="85" />
+                            <defs>
+                                <filter id="reactorGlow" x="-50%" y="-50%" width="200%" height="200%">
+                                    <feGaussianBlur stdDeviation="4" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                        </svg>
+                        <div class="reactor-center">
+                            <div class="reactor-time" id="reactorTime">25:00</div>
+                            <div class="reactor-status" id="reactorStatus">STANDBY</div>
+                        </div>
+                    </div>
+                    <div class="reactor-controls">
+                        <button class="reactor-btn" id="reactorStart">INITIATE</button>
+                        <button class="reactor-btn stop" id="reactorStop" style="display: none;">ABORT</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-column">
+                <div class="card">
+                    <div class="card-title">LEVEL & XP</div>
+                    <div class="xp-container" style="flex-direction: column; align-items: stretch; gap: 12px;">
+                        <div class="level-badge" id="sidebarLevelBadge" style="text-align: center; width: 100%;">1</div>
+                        <div class="xp-bar-container" style="width: 100%;">
+                            <div class="xp-label">
+                                <span>XP</span>
+                                <span id="sidebarXpText">0 / 100</span>
+                            </div>
+                            <div class="xp-bar">
+                                <div class="xp-fill" id="sidebarXpFill"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid rgba(0,240,255,0.1);">
+                        <div class="card-title" style="margin-bottom: 12px;">FOCUS METER</div>
+                        <div class="focus-meter" style="margin-top: 0;">
+                            <div class="focus-fill" id="focusFill" style="width: 47%;"></div>
+                        </div>
+                        <div class="card-sub" style="margin-top: 8px; display: flex; justify-content: space-between;">
+                            <span id="focusPercent">47%</span>
+                            <span style="opacity: 0.5;">TARGET: 80%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">STREAK</div>
+                    <div class="card-value" style="font-size: 2rem; color: var(--neon-purple); text-shadow: 0 0 20px rgba(168, 85, 247, 0.5);">5</div>
+                    <div class="card-sub">Consecutive days</div>
+                </div>
+
+                <div class="card">
+                    <div class="card-title">COMPLETED</div>
+                    <div class="card-value" id="completedCount" style="font-size: 2rem; color: var(--neon-green); text-shadow: 0 0 20px rgba(0, 255, 136, 0.5);">0/0</div>
+                    <div class="card-sub">Today's missions</div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+
+
+    <script src="dashboard.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM.PROGRESS // Patterns</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="patterns.css">
+</head>
+<body>
+    <div class="bg-layer bg-base"></div>
+    <div class="bg-layer bg-grid"></div>
+    <div class="bg-layer bg-fog"></div>
+    <div class="bg-layer bg-scanlines"></div>
+
+    <nav class="sidebar">
+        <div class="logo" onclick="window.location.href='index.html'">SYSTEM.PROGRESS</div>
+
+        <div class="nav-section">MAIN</div>
+        <div class="nav-item" onclick="window.location.href='dashboard.html'">DASHBOARD</div>
+        <div class="nav-item" onclick="window.location.href='focus.html'">FOCUS SESSION</div>
+
+        <div class="nav-section">ANALYSIS</div>
+        <div class="nav-item" onclick="window.location.href='analytics.html'">STATISTICS</div>
+        <div class="nav-item active" onclick="window.location.href='patterns.html'">PATTERNS</div>
+
+        <div class="nav-section">SYSTEM</div>
+        <div class="nav-item" onclick="window.location.href='settings.html'">SETTINGS</div>
+        <div class="nav-item" onclick="clearStorage()" style="color: var(--neon-red);">CLEAR DATA</div>
+    </nav>
+
+    <main class="main">
+        <header class="header">
+            <h1 class="header-title">// PATTERNS</h1>
+            <div style="display: flex; align-items: center; gap: 25px;">
+                <div class="system-status stable" id="systemStatus">
+                    <div class="status-indicator"></div>
+                    <span id="statusText">STABLE</span>
+                </div>
+                <div class="header-time" id="currentTime">--:--:--</div>
+            </div>
+        </header>
+
+        <div class="coming-soon-container">
+            <div class="coming-soon-icon">◈</div>
+            <div class="coming-soon-title">FEATURE COMING SOON</div>
+            <div class="coming-soon-sub">Patterns Module</div>
+            <div class="progress-container">
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+                <div class="progress-label">
+                    <span>DEVELOPMENT</span>
+                    <span id="progressPercent">0%</span>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="patterns.js"></script>
+</body>
+</html>

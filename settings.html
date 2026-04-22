@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYSTEM.PROGRESS // Settings</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="settings.css">
+</head>
+<body>
+
+    <div class="bg-layer bg-base"></div>
+    <div class="bg-layer bg-grid"></div>
+    <div class="bg-layer bg-fog"></div>
+    <div class="bg-layer bg-scanlines"></div>
+
+    <nav class="sidebar">
+        <div class="logo" onclick="window.location.href='index.html'">SYSTEM.PROGRESS</div>
+
+        <div class="nav-section">MAIN</div>
+        <div class="nav-item" onclick="window.location.href='dashboard.html'">DASHBOARD</div>
+        <div class="nav-item" onclick="window.location.href='focus.html'">FOCUS SESSION</div>
+
+        <div class="nav-section">ANALYSIS</div>
+        <div class="nav-item" onclick="window.location.href='analytics.html'">STATISTICS</div>
+        <div class="nav-item" onclick="window.location.href='patterns.html'">PATTERNS</div>
+
+        <div class="nav-section">SYSTEM</div>
+        <div class="nav-item active" onclick="window.location.href='settings.html'">SETTINGS</div>
+        <div class="nav-item" onclick="clearStorage()" style="color:var(--neon-red)">CLEAR DATA</div>
+    </nav>
+
+    <main class="main">
+        <header class="header">
+            <h1 class="header-title">// SETTINGS</h1>
+            <div class="header-right">
+                <div class="system-status stable" id="systemStatus">
+                    <div class="status-dot"></div>
+                    <span id="statusText">STABLE</span>
+                </div>
+                <div class="header-time" id="currentTime">--:--:--</div>
+            </div>
+        </header>
+
+        <div class="settings-grid">
+
+            <div class="settings-card">
+                <div class="card-title">OPERATOR ID</div>
+                <div class="username-input-group">
+                    <input type="text" class="username-input" id="usernameInput" placeholder="Enter operator name" maxlength="20">
+                    <button class="save-btn" id="saveUsernameBtn">SAVE</button>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="card-title">THEME</div>
+                <div class="theme-options">
+                    <button class="theme-btn blue"   data-theme="blue">  <span class="color-swatch"></span>NEON BLUE  </button>
+                    <button class="theme-btn purple" data-theme="purple"><span class="color-swatch"></span>NEON PURPLE</button>
+                    <button class="theme-btn red"    data-theme="red">   <span class="color-swatch"></span>NEON RED   </button>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="card-title">AUDIO</div>
+                <div class="sound-toggle">
+                    <div class="toggle-switch" id="soundToggle"></div>
+                    <span class="toggle-label" id="soundLabel">OFF</span>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="card-title">FOCUS DURATION</div>
+                <div class="duration-options">
+                    <button class="duration-btn" data-duration="15">15 MIN</button>
+                    <button class="duration-btn" data-duration="25">25 MIN</button>
+                    <button class="duration-btn" data-duration="45">45 MIN</button>
+                    <button class="duration-btn" data-duration="60">60 MIN</button>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="card-title">BREAK DURATION</div>
+                <div class="duration-options">
+                    <button class="break-btn" data-break="5">5 MIN</button>
+                    <button class="break-btn" data-break="10">10 MIN</button>
+                    <button class="break-btn" data-break="15">15 MIN</button>
+                    <button class="break-btn" data-break="20">20 MIN</button>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="card-title">NOTIFICATIONS</div>
+                <div class="notification-options">
+                    <div class="notification-item">
+                        <span class="notification-label">Session Complete</span>
+                        <div class="toggle-switch" data-notif="session"></div>
+                    </div>
+                    <div class="notification-item">
+                        <span class="notification-label">Break Reminder</span>
+                        <div class="toggle-switch" data-notif="break"></div>
+                    </div>
+                    <div class="notification-item">
+                        <span class="notification-label">Daily Summary</span>
+                        <div class="toggle-switch" data-notif="summary"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="card-title">DATA MANAGEMENT</div>
+                <div class="data-buttons">
+                    <button class="data-btn" id="exportDataBtn"><span class="data-icon">↓</span>EXPORT DATA</button>
+                    <button class="data-btn danger" id="clearDataBtn"><span class="data-icon">✕</span>CLEAR ALL DATA</button>
+                </div>
+            </div>
+
+            <div class="settings-card">
+                <div class="card-title">SYSTEM INFO</div>
+                <div class="system-info">
+                    <div class="info-row"><span class="info-label">Version</span><span class="info-value">2.4.1</span></div>
+                    <div class="info-row"><span class="info-label">Build</span><span class="info-value">ALPHA</span></div>
+                    <div class="info-row"><span class="info-label">Status</span><span class="info-value online">ONLINE</span></div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script src="settings.js"></script>
+</body>
+</html>
